@@ -4,6 +4,7 @@ import android.os.Bundle;
 import android.widget.Button;
 import android.widget.EditText;
 import android.content.Intent;
+import android.widget.Toast;
 
 import androidx.activity.EdgeToEdge;
 import androidx.appcompat.app.AppCompatActivity;
@@ -59,7 +60,7 @@ public class MainActivity extends AppCompatActivity {
     }//end onCreate
 
     public void onCalculate(){
-        //try {
+        try {
             String velocityInput = textVelocity.getText().toString().trim();
             String angleInput = textAngle.getText().toString().trim();
 
@@ -83,7 +84,14 @@ public class MainActivity extends AppCompatActivity {
             ClientThread clientThread = new ClientThread(angle, velocity, MainActivity.this);
             Thread thread = new Thread(clientThread);
             thread.start();
-        //}
+        }
+        catch (NumberFormatException numE){
+            Toast.makeText(MainActivity.this, "Incorrect format number",Toast.LENGTH_SHORT).show(); //dialog para manejar el error (modal)
+
+        }
+        catch(CalculationException calE){
+            Toast.makeText(MainActivity.this, calE.getMessage(),Toast.LENGTH_SHORT).show(); //dialog para manejar el error (modal)
+        }
     }//end onCalculate
 
     public void addThrow(ObliqueThrow obliqueThrow){
@@ -91,24 +99,42 @@ public class MainActivity extends AppCompatActivity {
     }
 
     public void showTable(){
-        Intent table_intent = new Intent(MainActivity.this, TableActivity.class);
-        table_intent.putExtra("last_throw", throwList.get(throwList.size()-1));
+        try {
+            Intent table_intent = new Intent(MainActivity.this, TableActivity.class);
+            table_intent.putExtra("last_throw", throwList.get(throwList.size() - 1));
 
-        startActivity(table_intent);
+            startActivity(table_intent);
+        }
+        catch (IndexOutOfBoundsException listE){
+            Toast.makeText(MainActivity.this, "There are no previous throws",Toast.LENGTH_SHORT).show(); //dialog para manejar el error (modal)
+
+        }
     }//end table
 
     public void showGraph(){
-        Intent graph_intent = new Intent(MainActivity.this, GraphActivity.class);
-        graph_intent.putExtra("last_throw", throwList.get(throwList.size()-1));
+        try {
+            Intent graph_intent = new Intent(MainActivity.this, GraphActivity.class);
+            graph_intent.putExtra("last_throw", throwList.get(throwList.size() - 1));
 
-        startActivity(graph_intent);
+            startActivity(graph_intent);
+        }
+        catch (IndexOutOfBoundsException listE){
+            Toast.makeText(MainActivity.this, "There are no previous throws",Toast.LENGTH_SHORT).show(); //dialog para manejar el error (modal)
+
+        }
     }
 
     public void showAnimation(){
-        Intent animation_intent = new Intent(MainActivity.this, AnimationActivity.class);
-        animation_intent.putExtra("last_throw", throwList.get(throwList.size()-1));
+        try {
+            Intent animation_intent = new Intent(MainActivity.this, AnimationActivity.class);
+            animation_intent.putExtra("last_throw", throwList.get(throwList.size() - 1));
 
-        startActivity(animation_intent);
+            startActivity(animation_intent);
+        }
+        catch (IndexOutOfBoundsException listE){
+            Toast.makeText(MainActivity.this, "There are no previous throws",Toast.LENGTH_SHORT).show(); //dialog para manejar el error (modal)
+
+        }
     }
 }//en of main class
 

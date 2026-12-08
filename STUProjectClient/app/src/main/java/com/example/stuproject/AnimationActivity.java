@@ -1,6 +1,7 @@
 package com.example.stuproject;
 
 import android.os.Bundle;
+import android.widget.Button;
 
 import androidx.activity.EdgeToEdge;
 import androidx.appcompat.app.AppCompatActivity;
@@ -15,6 +16,9 @@ import stu.obliquethrow.model.TrajectoryPoint;
 
 public class AnimationActivity extends AppCompatActivity {
 
+    Button btn;
+    AnimationView activityView;
+
     @Override
     protected void onCreate(Bundle savedInstanceState) {
         super.onCreate(savedInstanceState);
@@ -26,10 +30,16 @@ public class AnimationActivity extends AppCompatActivity {
             return insets;
         });
 
+        btn = findViewById(R.id.buttonAgain);
+        btn.setOnClickListener(v -> runAgain());
         List<TrajectoryPoint> trajectory = ((ObliqueThrow) getIntent().getSerializableExtra("last_throw")).getTrajectory();
 
-        AnimationView activityView = findViewById(R.id.animationView);
+        activityView = findViewById(R.id.animationView);
         activityView.setTrajectory(trajectory);
 
+    }//end on create
+
+    public void runAgain(){
+        activityView.restartAnimation();
     }
 }

@@ -70,4 +70,10 @@ public class AnimationView extends View {
         c.drawLine(0, level+B_SIZE,  getWidth(), level+B_SIZE, paint);
         h.postDelayed(r,FRAME_RATE);
     }
+
+    public void restartAnimation() {
+        h.removeCallbacks(r); //restart the call
+        drawnPoint = 0; //inicio
+        invalidate();
+    }
 }
