@@ -1,5 +1,6 @@
 package com.example.stuproject;
 
+import android.graphics.Color;
 import android.os.Bundle;
 import android.view.View;
 
@@ -10,6 +11,7 @@ import androidx.core.view.ViewCompat;
 import androidx.core.view.WindowInsetsCompat;
 
 import com.jjoe64.graphview.GraphView;
+import com.jjoe64.graphview.GridLabelRenderer;
 import com.jjoe64.graphview.series.DataPoint;
 import com.jjoe64.graphview.series.LineGraphSeries;
 
@@ -52,10 +54,24 @@ public class GraphActivity extends AppCompatActivity {
         graph.getViewport().setMaxX(trajectory.get(trajectory.size()-1).getTime());
 
         //scaling and scrolling
+        // Horizontal
         graph.getViewport().setScalable(true);
+        graph.getViewport().setScrollable(true);
+        //vertical
         graph.getViewport().setScalableY(true);
+        graph.getViewport().setScrollableY(true);
 
+        series.setColor(Color.parseColor("#667761"));
         graph.addSeries(series);//añado la trayectoria al grafico
+
+        //estetica grafico
+        GridLabelRenderer renderer = graph.getGridLabelRenderer();
+        renderer.setGridColor(Color.parseColor("#EAE1DF"));
+        renderer.setHorizontalLabelsColor(Color.parseColor("#EAE1DF"));
+        renderer.setVerticalLabelsColor(Color.parseColor("#EAE1DF"));
+
+        renderer.setHorizontalAxisTitle("Time (s)");
+        renderer.setVerticalAxisTitle("Height (m)");
 
     }//end onCreate
 }

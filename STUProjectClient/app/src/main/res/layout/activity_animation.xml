@@ -5,12 +5,14 @@
     android:id="@+id/main"
     android:layout_width="match_parent"
     android:layout_height="match_parent"
-    tools:context=".AnimationActivity">
+    tools:context=".AnimationActivity"
+    android:background="@color/secondaryBg">
 
     <com.example.stuproject.AnimationView
         android:id="@+id/animationView"
         android:layout_width="match_parent"
         android:layout_height="match_parent"
+        android:backgroundTint="@color/titles"
         />
 
 </androidx.constraintlayout.widget.ConstraintLayout>

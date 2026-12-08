@@ -32,7 +32,7 @@ public class AnimationView extends View {
         super(context, attrs);
 
         h = new Handler();
-        paint.setColor(Color.BLACK);
+        paint.setColor(Color.parseColor("#667761"));
         paint.setStrokeWidth(3f);
         paint.setStyle(Paint.Style.FILL);
         Bitmap bitmap = BitmapFactory.decodeResource(context.getResources(), R.drawable.football); //poner en drawable la imagen
@@ -61,6 +61,10 @@ public class AnimationView extends View {
             x = (float)throwTrajectory.get(drawnPoint).getX();
             y =  -(float)throwTrajectory.get(drawnPoint).getY(); //las coordenadas van desde la esquina derecha arriba
             drawnPoint++;
+        }
+        else { //deja la pelota en el suelo dibujada
+            x = (float) throwTrajectory.get(throwTrajectory.size()-1).getX();
+            y = -(float) throwTrajectory.get(throwTrajectory.size()-1).getY();
         }
         c.drawBitmap(object.getBitmap(), x ,y ,null);
         c.drawLine(0, level+B_SIZE,  getWidth(), level+B_SIZE, paint);

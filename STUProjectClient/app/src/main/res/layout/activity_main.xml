@@ -5,12 +5,17 @@
     android:id="@+id/main"
     android:layout_width="match_parent"
     android:layout_height="match_parent"
+    android:background="@color/background"
     tools:context=".MainActivity">
 
     <TextView
-        android:layout_width="206dp"
-        android:layout_height="86dp"
+        android:layout_width="320dp"
+        android:layout_height="42dp"
         android:text="@string/parabolic_throw"
+        android:textAlignment="center"
+        android:textColor="@color/titles"
+        android:textSize="25dp"
+        android:textFontWeight="700"
         app:layout_constraintBottom_toTopOf="@+id/editTextNumber"
         app:layout_constraintEnd_toEndOf="parent"
         app:layout_constraintHorizontal_bias="0.499"
@@ -28,7 +33,8 @@
         app:layout_constraintEnd_toEndOf="parent"
         app:layout_constraintStart_toStartOf="parent"
         app:layout_constraintTop_toTopOf="parent"
-        app:layout_constraintVertical_bias="0.967" />
+        app:layout_constraintVertical_bias="0.967"
+        android:background="@color/text_color"/>
 
     <EditText
         android:id="@+id/editTextNumber2"
@@ -40,7 +46,8 @@
         app:layout_constraintEnd_toEndOf="parent"
         app:layout_constraintStart_toStartOf="parent"
         app:layout_constraintTop_toTopOf="parent"
-        app:layout_constraintVertical_bias="0.915" />
+        app:layout_constraintVertical_bias="0.915"
+        android:background="@color/text_color"/>
 
     <Button
         android:id="@+id/btn_calculate"
@@ -52,7 +59,9 @@
         app:layout_constraintHorizontal_bias="0.498"
         app:layout_constraintStart_toStartOf="parent"
         app:layout_constraintTop_toTopOf="parent"
-        app:layout_constraintVertical_bias="0.964" />
+        app:layout_constraintVertical_bias="0.964"
+        android:backgroundTint="@color/titles"
+        android:textColor="@color/text_color"/>
 
     <Button
         android:id="@+id/btn_table"
@@ -64,7 +73,9 @@
         app:layout_constraintHorizontal_bias="0.049"
         app:layout_constraintStart_toStartOf="parent"
         app:layout_constraintTop_toTopOf="parent"
-        app:layout_constraintVertical_bias="0.759" />
+        app:layout_constraintVertical_bias="0.759"
+        android:backgroundTint="@color/secondaryBg"
+        android:textColor="@color/text_color"/>
 
     <Button
         android:id="@+id/btn_animation"
@@ -76,7 +87,9 @@
         app:layout_constraintHorizontal_bias="0.498"
         app:layout_constraintStart_toStartOf="parent"
         app:layout_constraintTop_toTopOf="parent"
-        app:layout_constraintVertical_bias="0.759" />
+        app:layout_constraintVertical_bias="0.759"
+        android:backgroundTint="@color/secondaryBg"
+        android:textColor="@color/text_color"/>
 
     <Button
         android:id="@+id/btn_graph"
@@ -88,6 +101,8 @@
         app:layout_constraintHorizontal_bias="0.925"
         app:layout_constraintStart_toEndOf="@+id/btn_table"
         app:layout_constraintTop_toTopOf="parent"
-        app:layout_constraintVertical_bias="0.759" />
+        app:layout_constraintVertical_bias="0.759"
+        android:backgroundTint="@color/secondaryBg"
+        android:textColor="@color/text_color"/>
 
 </androidx.constraintlayout.widget.ConstraintLayout>
