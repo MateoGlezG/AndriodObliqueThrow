@@ -1,13 +1,16 @@
 package com.example.stuproject;
 
+import android.graphics.Color;
 import android.os.Bundle;
 import android.view.Gravity;
+import android.widget.Button;
 import android.widget.TableLayout;
 import android.widget.TableRow;
 import android.widget.TextView;
 
 import androidx.activity.EdgeToEdge;
 import androidx.appcompat.app.AppCompatActivity;
+import androidx.core.content.ContextCompat;
 import androidx.core.graphics.Insets;
 import androidx.core.view.ViewCompat;
 import androidx.core.view.WindowInsetsCompat;
@@ -20,6 +23,8 @@ import stu.obliquethrow.model.TrajectoryPoint;
 public class TableActivity extends AppCompatActivity {
 
     TableLayout tableLayout;
+    Button toMain;
+    int rowNumber;
 
     @Override
     protected void onCreate(Bundle savedInstanceState) {
@@ -32,11 +37,15 @@ public class TableActivity extends AppCompatActivity {
             return insets;
         });
 
+        rowNumber = 0;
+
         //elements UI
+        toMain = findViewById(R.id.buttontoMain);
+        toMain.setOnClickListener(v -> finish()); //termina la actividad y vuleve al main
         tableLayout = findViewById(R.id.tableLayout);
         List<TrajectoryPoint> trajectory = ((ObliqueThrow) getIntent().getSerializableExtra("last_throw")).getTrajectory();
 
-        tableLayout.removeAllViews();
+        //tableLayout.removeAllViews();
         for(TrajectoryPoint point : trajectory){
             newTableRow(point);
         }
@@ -54,12 +63,32 @@ public class TableActivity extends AppCompatActivity {
         row.addView(x);
         row.addView(y);
 
+        if(rowNumber%2 == 0){
+            row.setBackgroundColor(Color.parseColor("#191919"));
+        }
+        else{
+            row.setBackgroundColor(Color.parseColor("#202020"));
+
+        }
+
         tableLayout.addView(row);
+        rowNumber++;
     }
 
     private TextView createCell(double val){
         TextView cell = new TextView(this);
         cell.setText(String.format("%.2f",val));
+
+        //alinea las columnas
+        TableRow.LayoutParams params =
+                new TableRow.LayoutParams(
+                        0,
+                        TableRow.LayoutParams.WRAP_CONTENT,
+                        1f //peso de cada celda
+                );
+
+        cell.setLayoutParams(params);
+        cell.setTextColor(Color.parseColor("#EAE1DF"));
         cell.setGravity(Gravity.CENTER);
         return cell;
     }

@@ -6,6 +6,8 @@ import java.io.IOException;
 import java.io.ObjectOutputStream;
 import java.net.ServerSocket;
 import java.net.Socket;
+import java.sql.Date;
+import java.time.LocalDateTime;
 
 import stu.obliquethrow.model.*;
 
@@ -29,7 +31,7 @@ public class ObliqueServer {
 			
 			while(true) {
 				socket = serverSocket.accept();
-				System.out.println("Client connected");
+				System.out.println("Client connected: " + LocalDateTime.now()); //para saber que petición es pongo la hora
 
 				//lectura de datos
 				DataInputStream input = new DataInputStream(socket.getInputStream());
