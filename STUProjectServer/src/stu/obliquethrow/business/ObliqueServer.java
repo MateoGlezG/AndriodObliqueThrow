@@ -43,11 +43,8 @@ public class ObliqueServer {
 				
 				//escritura de datos
 				ObjectOutputStream output = new ObjectOutputStream(socket.getOutputStream());
-				output.writeObject(obliqueThrow);
-				
-			}//pendiente cerrar los buffers -> preguntar el martes 
-			
-						
+				output.writeObject(obliqueThrow);	
+			}			
 		}
 		catch(CalculationException eCal) {
 			System.err.println("Server error "+ eCal.getMessage());
